@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minicle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Free AI mini-app marketplace: 140+ ad-free utilities, 30 dashboard packs, shared rooms & live data.",
   "author": {
     "name": "Millab Archive Inc.",
@@ -20,13 +20,10 @@
   ],
   "extensions": {
     "com.openai": {
-      "auth": {
-        "type": "mixed"
-      },
       "interface": {
         "displayName": "Minicle",
-        "shortDescription": "Free AI mini-app marketplace",
-        "longDescription": "Discover and install 140+ official ad-free everyday mini-apps and 30 dashboard packs across 8 languages, query real-time weather/FX/holiday data, and sync your saved collection and Zero-PII shared rooms.",
+        "shortDescription": "AI mini-app marketplace",
+        "longDescription": "Discover and launch 140+ official everyday mini-apps and 30 dashboard packs across 8 languages, query real-time weather, FX, and holiday data, and sync your saved collection and Zero-PII shared rooms.",
         "developerName": "Millab Archive Inc.",
         "category": "Productivity",
         "capabilities": [

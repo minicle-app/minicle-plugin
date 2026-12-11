@@ -1,6 +1,6 @@
 {
   "name": "minicle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Free AI mini-app marketplace (140+ official ad-free utilities, 30 dashboard packs, Zero-PII shared rooms, and official real-time data) across 8 languages.",
   "contextFileName": "skills/minicle/SKILL.md",
   "mcpServers": {

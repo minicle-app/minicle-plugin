@@ -3,7 +3,25 @@
   "mcpServers": {
     "minicle": {
       "type": "streamable-http",
-      "url": "https://api.minicle.app/mcp"
+      "url": "https://api.minicle.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationServerBase": "https://api.minicle.app",
+            "authorizationUrl": "https://minicle.app/oauth/authorize",
+            "tokenUrl": "https://api.minicle.app/oauth/token",
+            "registrationUrl": "https://api.minicle.app/oauth/register",
+            "baseScopes": [
+              "minicle:read",
+              "minicle:write"
+            ],
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
