@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.minicle/minicle",
   "title": "Minicle",
-  "description": "Free AI mini-app marketplace with 140+ official ad-free utilities, 30 dashboard packs, Zero-PII shared rooms, and official real-time data across 8 languages.",
+  "description": "Free AI mini-app marketplace: 140+ ad-free utilities, 30 dashboard packs, shared rooms & live data.",
   "repository": {
     "url": "https://github.com/minicle-app/minicle-plugin",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://minicle.app",
   "remotes": [
     {

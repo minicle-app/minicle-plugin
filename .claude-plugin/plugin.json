@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "minicle",
   "displayName": "Minicle",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free AI mini-app marketplace: discover and install 140+ official ad-free mini-apps, 30 dashboard packs, Zero-PII shared rooms, official real-time data, and your saved collection across 8 languages.",
   "author": {
     "name": "Millab Archive Inc.",

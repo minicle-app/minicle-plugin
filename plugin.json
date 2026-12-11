@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minicle",
-  "version": "1.0.0",
-  "description": "Free AI mini-app marketplace (140+ official ad-free utilities, 30 dashboard packs, Zero-PII shared rooms, and official real-time data) usable right inside chat across 8 languages.",
+  "version": "1.0.1",
+  "description": "Free AI mini-app marketplace: 140+ ad-free utilities, 30 dashboard packs, shared rooms & live data.",
   "author": {
     "name": "Millab Archive Inc.",
     "email": "support@minicle.app",
@@ -11,14 +11,41 @@
   "homepage": "https://minicle.app",
   "repository": "https://github.com/minicle-app/minicle-plugin",
   "license": "MIT",
-  "skills": "./skills/",
-  "mcpServers": "./mcp.json",
+  "keywords": [
+    "mini-apps",
+    "marketplace",
+    "productivity",
+    "utilities",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
-      "presentation": {
-        "icon": "./assets/icon-light.png",
-        "iconDark": "./assets/icon-dark.png",
-        "color": "#000000"
+      "auth": {
+        "type": "mixed"
+      },
+      "interface": {
+        "displayName": "Minicle",
+        "shortDescription": "Free AI mini-app marketplace",
+        "longDescription": "Discover and install 140+ official ad-free everyday mini-apps and 30 dashboard packs across 8 languages, query real-time weather/FX/holiday data, and sync your saved collection and Zero-PII shared rooms.",
+        "developerName": "Millab Archive Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://minicle.app",
+        "supportURL": "https://minicle.app/about",
+        "privacyPolicyURL": "https://minicle.app/privacy",
+        "termsOfServiceURL": "https://minicle.app/terms",
+        "defaultPrompt": [
+          "Find an everyday budget mini-app on Minicle and open it",
+          "Check today's USD to KRW exchange rate using Minicle",
+          "Show the mini-apps saved in my Minicle collection"
+        ],
+        "brandColor": "#000000",
+        "composerIcon": "./assets/icon-light.png",
+        "logo": "./assets/icon-dark.png"
       }
     }
   }
