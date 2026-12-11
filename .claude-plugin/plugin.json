@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "minicle",
+  "displayName": "Minicle",
+  "version": "1.0.0",
+  "description": "Free AI mini-app marketplace: discover and install 140+ official ad-free mini-apps, 30 dashboard packs, Zero-PII shared rooms, official real-time data, and your saved collection across 8 languages.",
+  "author": {
+    "name": "Millab Archive Inc.",
+    "email": "support@minicle.app",
+    "url": "https://minicle.app"
+  },
+  "homepage": "https://minicle.app",
+  "repository": "https://github.com/minicle-app/minicle-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mini-apps",
+    "marketplace",
+    "productivity",
+    "utilities",
+    "korea",
+    "mcp"
+  ],
+  "commands": [],
+  "skills": [
+    "./skills/minicle"
+  ],
+  "mcpServers": {
+    "minicle": {
+      "type": "http",
+      "url": "https://api.minicle.app/mcp"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "minicle-marketplace",
+  "description": "Official Minicle plugin catalog for discovering, installing, and syncing everyday AI mini-apps.",
+  "owner": {
+    "name": "Millab Archive Inc.",
+    "email": "support@minicle.app"
+  },
+  "plugins": [
+    {
+      "name": "minicle",
+      "description": "Free AI mini-app marketplace (140+ official ad-free utilities, 30 dashboard packs, Zero-PII shared rooms, and official real-time data) across 8 languages.",
+      "author": {
+        "name": "Millab Archive Inc.",
+        "email": "support@minicle.app"
+      },
+      "category": "productivity",
+      "source": {
+        "source": "github",
+        "repo": "minicle-app/minicle-plugin"
+      },
+      "homepage": "https://minicle.app"
+    }
+  ]
+}

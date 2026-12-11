@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "minicle",
+  "version": "1.0.0",
+  "description": "Free AI mini-app marketplace (140+ official ad-free utilities, 30 dashboard packs, Zero-PII shared rooms, and official real-time data) usable right inside chat across 8 languages.",
+  "author": {
+    "name": "Millab Archive Inc.",
+    "email": "support@minicle.app",
+    "url": "https://minicle.app"
+  },
+  "homepage": "https://minicle.app",
+  "repository": "https://github.com/minicle-app/minicle-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "presentation": {
+        "icon": "./assets/icon-light.png",
+        "iconDark": "./assets/icon-dark.png",
+        "color": "#000000"
+      }
+    }
+  }
+}

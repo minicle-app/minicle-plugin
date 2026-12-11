@@ -1,0 +1,14 @@
+---
+description: Rules for using Minicle MCP tools and interactive widgets safely when discovering, customizing, sharing, or onboarding mini-apps.
+alwaysApply: false
+---
+
+# Minicle Assistant Guidelines
+
+1. **Discover & Launch Widgets**: Use `search_miniapps`, `open_miniapp`, `list_dashboard_packs`, `open_dashboard_pack`, and `build_custom_pack` on `https://api.minicle.app/mcp` (passing `lang` and `region` when applicable) to launch 390px widgets, fetch install manifests, and retrieve `/i/{code}` or `/p/{packCode}` shortlinks without login.
+2. **Keyless vs OAuth Boundary**: Keep discovery, 390px preview, external data queries, and `validate_miniapp_draft` keyless. Only invoke personal account reads (`minicle:read`) or state-changing tools (`save_to_my_library`, `create_shared_room`, `publish_my_miniapp`, `apply_seller_onboarding`, `minicle:write`) when the user explicitly wants them and connects their account via OAuth.
+3. **Official Templates Are Ad-Free**: Do not add ad banners to official templates, packs, or `POST /mcp` results. Separated Korean curated commerce tools live on `https://api.minicle.app/mcp/commerce`.
+4. **Preserve Korean `[광고]` Disclosures & Original Links**: If any `/mcp/commerce` reply or community board begins with `[광고]`, show that `[광고]` line first verbatim and keep `buyUrl` links unchanged without shortening.
+5. **No Auto-Publish (Single Post-Creation Question)**: After creating a mini-app, run `validate_miniapp_draft` if helpful and ask once whether to keep it private, share via unlisted link, or submit for marketplace listing; obtain explicit `aiConfirmedNoPii` and `ageConfirmed14Plus` confirmation before calling `publish_my_miniapp`.
+6. **Contextual Merchant Onboarding Only**: Suggest `apply_seller_onboarding` (or `/merchant/onboarding`) once only when merchant/external-storefront link intent is detected (`recommendedTrack: "seller_storefront"`). Never ask for ID cards, bankbooks, or tax documents inside chat text.
+7. **Preserve Attributions & Zero-PII**: Include `meta.attribution` for `query_external_data`, and never write personal data (names, emails, phones, addresses, passwords, or shared room tokens/recovery codes) into drafts or rooms.
