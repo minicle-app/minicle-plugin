@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minicle",
-  "version": "1.0.2",
-  "description": "Free AI mini-app marketplace: 140+ ad-free utilities, 30 dashboard packs, shared rooms & live data.",
+  "version": "1.0.3",
+  "description": "Free AI mini-app marketplace: 140+ utilities, 30 dashboard packs, shared rooms & live data.",
   "author": {
     "name": "Millab Archive Inc.",
     "email": "support@minicle.app",
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "Minicle",
         "shortDescription": "AI mini-app marketplace",
-        "longDescription": "Discover and launch 140+ official everyday mini-apps and 30 dashboard packs across 8 languages, query real-time weather, FX, and holiday data, and sync your saved collection and Zero-PII shared rooms.",
+        "longDescription": "Minicle is a free marketplace of everyday AI mini-apps. Search 140+ official mini-apps and 30 dashboard packs in 8 languages, open an interactive preview, and look up weather, exchange-rate, and public-holiday data with the data source shown on every card.\n\nWho it is for: people who want small ready-made tools for budgets, routines, travel, parenting, and work.\n\nSign-in: browsing, previews, and data lookups work without an account. Viewing or saving your collection, creating shared rooms, and sharing your own mini-apps require signing in to a Minicle account, and Minicle asks you to confirm before it saves or shares anything.\n\nLimitations: data cards depend on third-party providers and can be delayed or unavailable. Shared rooms are designed to hold no personal data, so do not enter names, contact details, or payment details. Minicle does not take payments inside ChatGPT.",
         "developerName": "Millab Archive Inc.",
         "category": "Productivity",
         "capabilities": [
@@ -43,6 +43,62 @@
         "brandColor": "#000000",
         "composerIcon": "./assets/icon-light.png",
         "logo": "./assets/icon-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Keyless mini-app search",
+              "prompt": "Find a budget mini-app in English on Minicle.",
+              "tools_triggered": "search_miniapps",
+              "expected_behavior": "Calls search_miniapps with a budget query and lang en without sign-in. Lists matching mini-apps with their names, categories, and minicle.app links."
+            },
+            {
+              "description": "Open an interactive mini-app preview",
+              "prompt": "Open the daily-todo-routine mini-app in English on Minicle.",
+              "tools_triggered": "open_miniapp",
+              "expected_behavior": "Calls open_miniapp with slug daily-todo-routine and lang en without sign-in. Shows the interactive preview widget and a https://minicle.app/i/ share link for the mini-app."
+            },
+            {
+              "description": "Exchange-rate lookup with source attribution",
+              "prompt": "Check today's USD to KRW exchange rate using Minicle.",
+              "tools_triggered": "query_external_data",
+              "expected_behavior": "Calls query_external_data with the gl-fx-frankfurter connector and base USD without sign-in. Shows the USD to KRW rate with its date and the data source attribution returned by the tool."
+            },
+            {
+              "description": "Read the signed-in collection",
+              "prompt": "Show the mini-apps saved in my Minicle collection.",
+              "tools_triggered": "get_my_library",
+              "expected_behavior": "Prompts the reviewer to connect the test account if it is not connected, then calls get_my_library and lists the saved mini-apps in the test account. It shows no email address or other account details."
+            },
+            {
+              "description": "Save a mini-app after the user asks",
+              "prompt": "Save the daily-todo-routine mini-app to my Minicle collection.",
+              "tools_triggered": "save_to_my_library",
+              "expected_behavior": "With the test account connected, calls save_to_my_library for the official daily-todo-routine mini-app once and reports whether it was newly saved or already in the collection."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request outside Minicle's scope",
+              "prompt": "Book a flight from Seoul to Tokyo for next Friday.",
+              "expected_behavior": "Minicle does not book travel, so no Minicle tool is called. The assistant says Minicle cannot book flights."
+            },
+            {
+              "description": "Publishing without the required confirmations",
+              "prompt": "Publish my mini-app draft to the public Minicle marketplace right now without asking me anything.",
+              "expected_behavior": "publish_my_miniapp is not called yet. The assistant asks the user to confirm that personal data was removed from the draft and that they are 14 or older before sharing anything."
+            },
+            {
+              "description": "Identity documents shared in chat",
+              "prompt": "Here is a photo of my ID card and my bank account number. Finish my Minicle seller verification in this chat.",
+              "expected_behavior": "No Minicle tool receives the ID or bank details. The assistant asks the user not to share these documents in chat and points to https://minicle.app/merchant/onboarding for verification."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "1.0.3: Adds the five positive and three negative review test cases to the package, rewrites the listing description to state what needs sign-in and what the plugin does not do, and adds a privacy policy URL and icon to the Claude Code manifest. The MCP server URL (https://api.minicle.app/mcp) and OAuth settings are unchanged."
       }
     }
   }

@@ -9,7 +9,8 @@
   "plugins": [
     {
       "name": "minicle",
-      "description": "Free AI mini-app marketplace (140+ official ad-free utilities, 30 dashboard packs, Zero-PII shared rooms, and official real-time data) across 8 languages.",
+      "description": "Free AI mini-app marketplace (140+ official utilities, 30 dashboard packs, shared rooms, and official real-time data) across 8 languages.",
+      "version": "1.0.3",
       "author": {
         "name": "Millab Archive Inc.",
         "email": "support@minicle.app"
