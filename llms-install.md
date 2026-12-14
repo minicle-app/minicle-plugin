@@ -1,8 +1,8 @@
 # Installing Minicle Remote MCP (`api.minicle.app`)
 
-Minicle exposes a public, stateless Streamable HTTP MCP server at `https://api.minicle.app/mcp` (16 consumer/creator tools + 5 self-contained `ui://minicle/*` interactive widget resources).
+Minicle exposes a public, stateless Streamable HTTP MCP server at `https://api.minicle.app/mcp`. `tools/list` returns **31 tools** — the 9 keyless read-only tools plus 22 OAuth 2.1 tools (11 personal/merchant + 2 mini-app state + 9 shared room) — alongside 5 self-contained `ui://minicle/*` interactive widget resources.
 No local runtime, Docker container, Python package, or API key is required for the 9 keyless read-only public tools.
-Optional personal & merchant tools (`get_my_library`, `save_to_my_library`, `get_my_rooms`, `create_shared_room`, `get_my_maker_profile`, `publish_my_miniapp`, `apply_seller_onboarding`) and the 6 shared room tools (`join_shared_room`, `get_room_state`, `checkin_shared_room`, `cheer_room_member`, `manage_room_items`, `leave_shared_room`) use OAuth 2.1 Authorization Code + PKCE (S256) with RFC 7591 Dynamic Client Registration and HTTPS Client ID Metadata Documents (CIMD).
+Optional personal & merchant tools (`get_my_library`, `save_to_my_library`, `remove_from_my_library`, `get_my_rooms`, `create_shared_room`, `get_my_maker_profile`, `publish_my_miniapp`, `update_my_miniapp`, `get_seller_onboarding_form`, `validate_seller_onboarding`, `submit_seller_onboarding`), the 2 mini-app state tools (`get_miniapp_state`, `save_miniapp_state`), and the 9 shared room tools (`join_shared_room`, `get_room_state`, `checkin_shared_room`, `cheer_room_member`, `list_room_items`, `add_room_item`, `toggle_room_item`, `delete_room_item`, `leave_shared_room`) use OAuth 2.1 Authorization Code + PKCE (S256) with RFC 7591 Dynamic Client Registration and HTTPS Client ID Metadata Documents (CIMD).
 Korea-only affiliate discovery tools are served separately on `https://api.minicle.app/mcp/commerce`.
 
 ## Configuration

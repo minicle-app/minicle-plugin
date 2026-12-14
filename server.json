@@ -7,11 +7,11 @@
     "url": "https://github.com/minicle-app/minicle-plugin",
     "source": "github"
   },
-  "version": "1.0.3",
+  "version": "1.0.6",
   "websiteUrl": "https://minicle.app",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/minicle-app/minicle-plugin/v1.0.3/assets/icon-light.png",
+      "src": "https://raw.githubusercontent.com/minicle-app/minicle-plugin/v1.0.6/assets/icon-light.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
@@ -19,7 +19,7 @@
       "theme": "light"
     },
     {
-      "src": "https://raw.githubusercontent.com/minicle-app/minicle-plugin/v1.0.3/assets/icon-dark.png",
+      "src": "https://raw.githubusercontent.com/minicle-app/minicle-plugin/v1.0.6/assets/icon-dark.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
